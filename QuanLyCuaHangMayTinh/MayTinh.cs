@@ -1,0 +1,66 @@
+using System.Data;
+
+namespace QuanLyCuaHangMayTinh
+{
+    public class MayTinh
+    {
+        ThaotacCSDL db;
+
+        public MayTinh()
+        {
+            db = new ThaotacCSDL();
+        }
+
+        public string taoMaMoi()
+        {
+            return db.TaoMaTuDong("May_Tinh", "MaMT", "MT", 2);
+        }
+
+        public DataTable getDSMayTinh()
+        {
+            string sql = "SELECT MaMT, TenMT, DonGia, SoLuong, MaNCC FROM May_Tinh ORDER BY MaMT";
+            DataTable dt = db.Execute(sql);
+            return dt;
+        }
+
+        public DataTable timKiemMayTinh(string tuKhoa)
+        {
+            string kw = tuKhoa.Replace("'", "''");
+            string sql = string.Format(
+                "SELECT MaMT, TenMT, DonGia, SoLuong, MaNCC FROM May_Tinh WHERE MaMT LIKE N'%{0}%' OR TenMT LIKE N'%{0}%' ORDER BY MaMT",
+                kw);
+            return db.Execute(sql);
+        }
+
+        public void addMayTinh(string maMT, string tenMT, float donGia, int soLuong, string maNCC)
+        {
+            string sql = string.Format(
+                "INSERT INTO May_Tinh VALUES('{0}', N'{1}', {2}, {3}, '{4}')",
+                maMT.Replace("'", "''"), tenMT.Replace("'", "''"), donGia, soLuong, maNCC.Replace("'", "''"));
+            db.ExecuteNonQuery(sql);
+        }
+
+        public void updateMayTinh(string maMT, string tenMT, float donGia, int soLuong, string maNCC)
+        {
+            string sql = string.Format(
+                "UPDATE May_Tinh SET TenMT = N'{1}', DonGia = {2}, SoLuong = {3}, MaNCC = '{4}' WHERE MaMT = '{0}'",
+                maMT.Replace("'", "''"), tenMT.Replace("'", "''"), donGia, soLuong, maNCC.Replace("'", "''"));
+            db.ExecuteNonQuery(sql);
+        }
+
+        public void nhapSoLuong(string maMT, int soLuongNhap)
+        {
+            string sql = string.Format(
+                "UPDATE May_Tinh SET SoLuong = SoLuong + {1} WHERE MaMT = '{0}'",
+                maMT.Replace("'", "''"), soLuongNhap);
+            db.ExecuteNonQuery(sql);
+        }
+
+        public void deleteMayTinh(string maMT)
+        {
+            string sql = string.Format("DELETE FROM May_Tinh WHERE MaMT = '{0}'",
+                maMT.Replace("'", "''"));
+            db.ExecuteNonQuery(sql);
+        }
+    }
+}
