@@ -34,7 +34,7 @@ namespace QuanLyCuaHangMayTinh
                         INNER JOIN Khach_Hang kh ON gd.MaKH = kh.MaKH
                         INNER JOIN Nhan_Vien nv ON gd.MaNV = nv.MaNV
                         WHERE gd.TrangThai = N'{0}'
-                        ORDER BY gd.NgayTao DESC, gd.MaGiaoDich DESC", trangThai.Replace("'", "''"));
+                        ORDER BY gd.NgayTao DESC, gd.MaGiaoDich DESC", trangThai);
             }
             return db.Execute(sql);
         }
@@ -44,7 +44,7 @@ namespace QuanLyCuaHangMayTinh
             string sql = string.Format(@"SELECT bg.MaGiaoDich, bg.MaMT, mt.TenMT, mt.DonGia, bg.SoLuongBan, bg.KhuyenMai
                         FROM Bao_Gom bg
                         INNER JOIN May_Tinh mt ON bg.MaMT = mt.MaMT
-                        WHERE bg.MaGiaoDich = '{0}'", maGiaoDich.Replace("'", "''"));
+                        WHERE bg.MaGiaoDich = '{0}'", maGiaoDich);
             return db.Execute(sql);
         }
 
@@ -52,7 +52,7 @@ namespace QuanLyCuaHangMayTinh
         {
             string sql = string.Format(
                 "INSERT INTO Giao_Dich VALUES('{0}', '{1}', N'{2}', {3}, '{4}', '{5}')",
-                maGD.Replace("'", "''"), ngayTao, trangThai.Replace("'", "''"), donGiaBan, maKH.Replace("'", "''"), maNV.Replace("'", "''"));
+                maGD, ngayTao, trangThai, donGiaBan, maKH, maNV);
             db.ExecuteNonQuery(sql);
         }
 
@@ -60,12 +60,12 @@ namespace QuanLyCuaHangMayTinh
         {
             string sql = string.Format(
                 "INSERT INTO Bao_Gom VALUES('{0}', '{1}', {2}, {3})",
-                maGD.Replace("'", "''"), maMT.Replace("'", "''"), soLuongBan, khuyenMai);
+                maGD, maMT, soLuongBan, khuyenMai);
             db.ExecuteNonQuery(sql);
 
             string sqlTruKho = string.Format(
                 "UPDATE May_Tinh SET SoLuong = SoLuong - {1} WHERE MaMT = '{0}'",
-                maMT.Replace("'", "''"), soLuongBan);
+                maMT, soLuongBan);
             db.ExecuteNonQuery(sqlTruKho);
         }
 
@@ -73,7 +73,7 @@ namespace QuanLyCuaHangMayTinh
         {
             string sql = string.Format(
                 "UPDATE Giao_Dich SET TrangThai = N'{1}' WHERE MaGiaoDich = '{0}'",
-                maGD.Replace("'", "''"), trangThai.Replace("'", "''"));
+                maGD, trangThai);
             db.ExecuteNonQuery(sql);
         }
     }

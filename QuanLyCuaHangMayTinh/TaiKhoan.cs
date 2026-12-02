@@ -18,7 +18,7 @@ namespace QuanLyCuaHangMayTinh
                   FROM Tai_Khoan tk
                   INNER JOIN Nhan_Vien nv ON tk.MaNV = nv.MaNV
                   WHERE tk.TenDangNhap = '{0}' AND tk.MatKhau = N'{1}'",
-                tenDangNhap.Replace("'", "''"), matKhau.Replace("'", "''"));
+                tenDangNhap, matKhau);
             return db.Execute(sql);
         }
 
@@ -36,7 +36,7 @@ namespace QuanLyCuaHangMayTinh
             int tt = trangThai ? 1 : 0;
             string sql = string.Format(
                 "INSERT INTO Tai_Khoan VALUES('{0}', N'{1}', {2}, '{3}')",
-                tenDangNhap.Replace("'", "''"), matKhau.Replace("'", "''"), tt, maNV.Replace("'", "''"));
+                tenDangNhap, matKhau, tt, maNV);
             db.ExecuteNonQuery(sql);
         }
 
@@ -45,14 +45,14 @@ namespace QuanLyCuaHangMayTinh
             int tt = trangThai ? 1 : 0;
             string sql = string.Format(
                 "UPDATE Tai_Khoan SET MatKhau = N'{1}', TrangThai = {2}, MaNV = '{3}' WHERE TenDangNhap = '{0}'",
-                tenDangNhap.Replace("'", "''"), matKhau.Replace("'", "''"), tt, maNV.Replace("'", "''"));
+                tenDangNhap, matKhau, tt, maNV);
             db.ExecuteNonQuery(sql);
         }
 
         public void deleteTaiKhoan(string tenDangNhap)
         {
             string sql = string.Format("DELETE FROM Tai_Khoan WHERE TenDangNhap = '{0}'",
-                tenDangNhap.Replace("'", "''"));
+                tenDangNhap);
             db.ExecuteNonQuery(sql);
         }
 
@@ -60,7 +60,7 @@ namespace QuanLyCuaHangMayTinh
         {
             string sql = string.Format(
                 "UPDATE Tai_Khoan SET MatKhau = N'{1}' WHERE TenDangNhap = '{0}'",
-                tenDangNhap.Replace("'", "''"), matKhauMoi.Replace("'", "''"));
+                tenDangNhap, matKhauMoi);
             db.ExecuteNonQuery(sql);
         }
     }

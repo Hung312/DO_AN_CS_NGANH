@@ -93,14 +93,42 @@ namespace QuanLyCuaHangMayTinh
                 float donGia = Convert.ToSingle(found[0]["DonGia"]);
                 string tenMT = found[0]["TenMT"].ToString();
 
-                if (slBan > tonKho)
+                DataRow existingRow = null;
+                foreach (DataRow row in dtGioHang.Rows)
                 {
-                    MessageBox.Show("Không đủ tồn kho! Hiện còn: " + tonKho);
-                    return;
+                    if (row["MaMT"].ToString() == maMT)
+                    {
+                        existingRow = row;
+                        break;
+                    }
                 }
 
-                float thanhTien = donGia * slBan * (1f - khuyenMai / 100f);
-                dtGioHang.Rows.Add(maMT, tenMT, donGia, slBan, khuyenMai, thanhTien);
+                if (existingRow != null)
+                {
+                    int slHienTai = Convert.ToInt32(existingRow["SoLuongBan"]);
+                    int tongSoLuong = slHienTai + slBan;
+                    if (tongSoLuong > tonKho)
+                    {
+                        MessageBox.Show("Không đủ tồn kho! Hiện còn: " + tonKho + " (trong đơn đã có: " + slHienTai + ")");
+                        return;
+                    }
+
+                    existingRow["SoLuongBan"] = tongSoLuong;
+                    existingRow["KhuyenMai"] = khuyenMai;
+                    existingRow["ThanhTien"] = donGia * tongSoLuong * (1f - khuyenMai / 100f);
+                }
+                else
+                {
+                    if (slBan > tonKho)
+                    {
+                        MessageBox.Show("Không đủ tồn kho! Hiện còn: " + tonKho);
+                        return;
+                    }
+
+                    float thanhTien = donGia * slBan * (1f - khuyenMai / 100f);
+                    dtGioHang.Rows.Add(maMT, tenMT, donGia, slBan, khuyenMai, thanhTien);
+                }
+
                 CapNhatTongTien();
             }
             catch (Exception ex)

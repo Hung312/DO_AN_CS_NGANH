@@ -27,7 +27,7 @@ namespace QuanLyCuaHangMayTinh
         {
             string sql = string.Format(
                 "INSERT INTO Khach_Hang VALUES('{0}', N'{1}', '{2}', N'{3}')",
-                maKH.Replace("'", "''"), hoTen.Replace("'", "''"), sdt.Replace("'", "''"), diaChi.Replace("'", "''"));
+                maKH, hoTen, sdt, diaChi);
             db.ExecuteNonQuery(sql);
         }
 
@@ -35,14 +35,14 @@ namespace QuanLyCuaHangMayTinh
         {
             string sql = string.Format(
                 "UPDATE Khach_Hang SET HoTenKH = N'{1}', SDT = '{2}', DiaChi = N'{3}' WHERE MaKH = '{0}'",
-                maKH.Replace("'", "''"), hoTen.Replace("'", "''"), sdt.Replace("'", "''"), diaChi.Replace("'", "''"));
+                maKH, hoTen, sdt, diaChi);
             db.ExecuteNonQuery(sql);
         }
 
         public void deleteKhachHang(string maKH)
         {
             string sql = string.Format("DELETE FROM Khach_Hang WHERE MaKH = '{0}'",
-                maKH.Replace("'", "''"));
+                maKH);
             db.ExecuteNonQuery(sql);
         }
     }

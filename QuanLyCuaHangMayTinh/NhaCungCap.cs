@@ -26,21 +26,21 @@ namespace QuanLyCuaHangMayTinh
         public void addNhaCungCap(string maNCC, string tenNCC)
         {
             string sql = string.Format("INSERT INTO Nha_Cung_Cap VALUES('{0}', N'{1}')",
-                maNCC.Replace("'", "''"), tenNCC.Replace("'", "''"));
+                maNCC, tenNCC);
             db.ExecuteNonQuery(sql);
         }
 
         public void updateNhaCungCap(string maNCC, string tenNCC)
         {
             string sql = string.Format("UPDATE Nha_Cung_Cap SET TenNCC = N'{1}' WHERE MaNCC = '{0}'",
-                maNCC.Replace("'", "''"), tenNCC.Replace("'", "''"));
+                maNCC, tenNCC);
             db.ExecuteNonQuery(sql);
         }
 
         public void deleteNhaCungCap(string maNCC)
         {
             string sql = string.Format("DELETE FROM Nha_Cung_Cap WHERE MaNCC = '{0}'",
-                maNCC.Replace("'", "''"));
+                maNCC);
             db.ExecuteNonQuery(sql);
         }
     }

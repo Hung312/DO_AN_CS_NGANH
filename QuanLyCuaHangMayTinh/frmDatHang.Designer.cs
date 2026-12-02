@@ -76,6 +76,7 @@ namespace QuanLyCuaHangMayTinh
             lblTitle.Size = new Size(392, 32);
             lblTitle.TabIndex = 25;
             lblTitle.Text = "QUẢN LÝ ĐẶT HÀNG & GIAO DỊCH";
+            lblTitle.UseMnemonic = false;
             // 
             // lblMaGD
             // 

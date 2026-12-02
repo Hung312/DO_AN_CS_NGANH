@@ -25,7 +25,7 @@ namespace QuanLyCuaHangMayTinh
 
         public DataTable timKiemMayTinh(string tuKhoa)
         {
-            string kw = tuKhoa.Replace("'", "''");
+            string kw = tuKhoa;
             string sql = string.Format(
                 "SELECT MaMT, TenMT, DonGia, SoLuong, MaNCC FROM May_Tinh WHERE MaMT LIKE N'%{0}%' OR TenMT LIKE N'%{0}%' ORDER BY MaMT",
                 kw);
@@ -36,7 +36,7 @@ namespace QuanLyCuaHangMayTinh
         {
             string sql = string.Format(
                 "INSERT INTO May_Tinh VALUES('{0}', N'{1}', {2}, {3}, '{4}')",
-                maMT.Replace("'", "''"), tenMT.Replace("'", "''"), donGia, soLuong, maNCC.Replace("'", "''"));
+                maMT, tenMT, donGia, soLuong, maNCC);
             db.ExecuteNonQuery(sql);
         }
 
@@ -44,7 +44,7 @@ namespace QuanLyCuaHangMayTinh
         {
             string sql = string.Format(
                 "UPDATE May_Tinh SET TenMT = N'{1}', DonGia = {2}, SoLuong = {3}, MaNCC = '{4}' WHERE MaMT = '{0}'",
-                maMT.Replace("'", "''"), tenMT.Replace("'", "''"), donGia, soLuong, maNCC.Replace("'", "''"));
+                maMT, tenMT, donGia, soLuong, maNCC);
             db.ExecuteNonQuery(sql);
         }
 
@@ -52,14 +52,14 @@ namespace QuanLyCuaHangMayTinh
         {
             string sql = string.Format(
                 "UPDATE May_Tinh SET SoLuong = SoLuong + {1} WHERE MaMT = '{0}'",
-                maMT.Replace("'", "''"), soLuongNhap);
+                maMT, soLuongNhap);
             db.ExecuteNonQuery(sql);
         }
 
         public void deleteMayTinh(string maMT)
         {
             string sql = string.Format("DELETE FROM May_Tinh WHERE MaMT = '{0}'",
-                maMT.Replace("'", "''"));
+                maMT);
             db.ExecuteNonQuery(sql);
         }
     }
