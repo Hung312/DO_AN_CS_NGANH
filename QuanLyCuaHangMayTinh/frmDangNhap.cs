@@ -9,6 +9,8 @@ namespace QuanLyCuaHangMayTinh
         public frmDangNhap()
         {
             InitializeComponent();
+            IconHelper.SetButtonIcon(btnDangNhap, "icon_action_login.png");
+            IconHelper.SetButtonIcon(btnThoat, "icon_action_exit.png");
         }
 
         private void chkHienMatKhau_CheckedChanged(object sender, EventArgs e)

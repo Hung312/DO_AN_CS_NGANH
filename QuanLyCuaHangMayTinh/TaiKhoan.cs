@@ -1,4 +1,7 @@
 using System.Data;
+using System.Globalization;
+using System.Text;
+using Microsoft.Data.SqlClient;
 
 namespace QuanLyCuaHangMayTinh
 {
@@ -11,15 +14,45 @@ namespace QuanLyCuaHangMayTinh
             db = new ThaotacCSDL();
         }
 
+        public static string BoDauTiengViet(string text)
+        {
+            if (string.IsNullOrWhiteSpace(text)) return "";
+            string normalized = text.Normalize(NormalizationForm.FormD);
+            StringBuilder sb = new StringBuilder();
+            foreach (char c in normalized)
+            {
+                if (CharUnicodeInfo.GetUnicodeCategory(c) != UnicodeCategory.NonSpacingMark)
+                    sb.Append(c);
+            }
+            return sb.ToString()
+                .Normalize(NormalizationForm.FormC)
+                .Replace('đ', 'd')
+                .Replace('Đ', 'D');
+        }
+
+        public static string TaoTenDangNhap(string tenNV, string maNV, string chucVu)
+        {
+            if (!string.IsNullOrWhiteSpace(chucVu) &&
+                (chucVu.Contains("Quản lý") || chucVu.Contains("Chủ cửa hàng")))
+            {
+                return "admin";
+            }
+
+            string cleanName = BoDauTiengViet(tenNV).Trim();
+            string[] parts = cleanName.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+            string givenName = parts.Length > 0 ? parts[^1].ToLowerInvariant() : "user";
+            return string.Format("{0}@{1}", givenName, maNV.Trim());
+        }
+
         public DataTable dangNhap(string tenDangNhap, string matKhau)
         {
-            string sql = string.Format(
-                @"SELECT tk.TenDangNhap, tk.TrangThai, nv.MaNV, nv.TenNV, nv.ChucVu
-                  FROM Tai_Khoan tk
-                  INNER JOIN Nhan_Vien nv ON tk.MaNV = nv.MaNV
-                  WHERE tk.TenDangNhap = '{0}' AND tk.MatKhau = N'{1}'",
-                tenDangNhap, matKhau);
-            return db.Execute(sql);
+            string sql = @"SELECT tk.TenDangNhap, tk.TrangThai, nv.MaNV, nv.TenNV, nv.ChucVu
+                           FROM Tai_Khoan tk
+                           INNER JOIN Nhan_Vien nv ON tk.MaNV = nv.MaNV
+                           WHERE tk.TenDangNhap = @user AND tk.MatKhau = @pass";
+            return db.Execute(sql,
+                new SqlParameter("@user", tenDangNhap),
+                new SqlParameter("@pass", matKhau));
         }
 
         public DataTable getDSTaiKhoan()
@@ -33,35 +66,36 @@ namespace QuanLyCuaHangMayTinh
 
         public void addTaiKhoan(string tenDangNhap, string matKhau, bool trangThai, string maNV)
         {
-            int tt = trangThai ? 1 : 0;
-            string sql = string.Format(
-                "INSERT INTO Tai_Khoan VALUES('{0}', N'{1}', {2}, '{3}')",
-                tenDangNhap, matKhau, tt, maNV);
-            db.ExecuteNonQuery(sql);
+            string sql = "INSERT INTO Tai_Khoan (TenDangNhap, MatKhau, TrangThai, MaNV) VALUES (@user, @pass, @tt, @maNV)";
+            db.ExecuteNonQuery(sql,
+                new SqlParameter("@user", tenDangNhap),
+                new SqlParameter("@pass", matKhau),
+                new SqlParameter("@tt", trangThai),
+                new SqlParameter("@maNV", maNV));
         }
 
         public void updateTaiKhoan(string tenDangNhap, string matKhau, bool trangThai, string maNV)
         {
-            int tt = trangThai ? 1 : 0;
-            string sql = string.Format(
-                "UPDATE Tai_Khoan SET MatKhau = N'{1}', TrangThai = {2}, MaNV = '{3}' WHERE TenDangNhap = '{0}'",
-                tenDangNhap, matKhau, tt, maNV);
-            db.ExecuteNonQuery(sql);
+            string sql = "UPDATE Tai_Khoan SET MatKhau = @pass, TrangThai = @tt, MaNV = @maNV WHERE TenDangNhap = @user";
+            db.ExecuteNonQuery(sql,
+                new SqlParameter("@user", tenDangNhap),
+                new SqlParameter("@pass", matKhau),
+                new SqlParameter("@tt", trangThai),
+                new SqlParameter("@maNV", maNV));
         }
 
         public void deleteTaiKhoan(string tenDangNhap)
         {
-            string sql = string.Format("DELETE FROM Tai_Khoan WHERE TenDangNhap = '{0}'",
-                tenDangNhap);
-            db.ExecuteNonQuery(sql);
+            string sql = "DELETE FROM Tai_Khoan WHERE TenDangNhap = @user";
+            db.ExecuteNonQuery(sql, new SqlParameter("@user", tenDangNhap));
         }
 
         public void doiMatKhau(string tenDangNhap, string matKhauMoi)
         {
-            string sql = string.Format(
-                "UPDATE Tai_Khoan SET MatKhau = N'{1}' WHERE TenDangNhap = '{0}'",
-                tenDangNhap, matKhauMoi);
-            db.ExecuteNonQuery(sql);
+            string sql = "UPDATE Tai_Khoan SET MatKhau = @pass WHERE TenDangNhap = @user";
+            db.ExecuteNonQuery(sql,
+                new SqlParameter("@user", tenDangNhap),
+                new SqlParameter("@pass", matKhauMoi));
         }
     }
 }

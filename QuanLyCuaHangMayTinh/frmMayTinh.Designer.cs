@@ -199,9 +199,9 @@ namespace QuanLyCuaHangMayTinh
             // btnThem
             // 
             btnThem.Font = new Font("Segoe UI", 9.5F);
-            btnThem.Location = new Point(195, 200);
+            btnThem.Location = new Point(145, 200);
             btnThem.Name = "btnThem";
-            btnThem.Size = new Size(90, 32);
+            btnThem.Size = new Size(105, 32);
             btnThem.TabIndex = 5;
             btnThem.Text = "Thêm";
             btnThem.Click += btnThem_Click;
@@ -209,9 +209,9 @@ namespace QuanLyCuaHangMayTinh
             // btnXoa
             // 
             btnXoa.Font = new Font("Segoe UI", 9.5F);
-            btnXoa.Location = new Point(295, 200);
+            btnXoa.Location = new Point(260, 200);
             btnXoa.Name = "btnXoa";
-            btnXoa.Size = new Size(90, 32);
+            btnXoa.Size = new Size(105, 32);
             btnXoa.TabIndex = 4;
             btnXoa.Text = "Xóa";
             btnXoa.Click += btnXoa_Click;
@@ -219,9 +219,9 @@ namespace QuanLyCuaHangMayTinh
             // btnSua
             // 
             btnSua.Font = new Font("Segoe UI", 9.5F);
-            btnSua.Location = new Point(395, 200);
+            btnSua.Location = new Point(375, 200);
             btnSua.Name = "btnSua";
-            btnSua.Size = new Size(90, 32);
+            btnSua.Size = new Size(105, 32);
             btnSua.TabIndex = 3;
             btnSua.Text = "Sửa";
             btnSua.Click += btnSua_Click;
@@ -229,9 +229,9 @@ namespace QuanLyCuaHangMayTinh
             // btnCapNhat
             // 
             btnCapNhat.Font = new Font("Segoe UI", 9.5F);
-            btnCapNhat.Location = new Point(495, 200);
+            btnCapNhat.Location = new Point(490, 200);
             btnCapNhat.Name = "btnCapNhat";
-            btnCapNhat.Size = new Size(90, 32);
+            btnCapNhat.Size = new Size(115, 32);
             btnCapNhat.TabIndex = 2;
             btnCapNhat.Text = "Cập nhật";
             btnCapNhat.Click += btnCapNhat_Click;
@@ -239,9 +239,9 @@ namespace QuanLyCuaHangMayTinh
             // btnThoat
             // 
             btnThoat.Font = new Font("Segoe UI", 9.5F);
-            btnThoat.Location = new Point(595, 200);
+            btnThoat.Location = new Point(615, 200);
             btnThoat.Name = "btnThoat";
-            btnThoat.Size = new Size(90, 32);
+            btnThoat.Size = new Size(105, 32);
             btnThoat.TabIndex = 1;
             btnThoat.Text = "Thoát";
             btnThoat.Click += btnThoat_Click;

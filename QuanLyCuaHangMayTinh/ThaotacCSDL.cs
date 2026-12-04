@@ -24,6 +24,18 @@ namespace QuanLyCuaHangMayTinh
             return ds.Tables[0];
         }
 
+        // Cho cau lenh SELECT co tham so
+        public DataTable Execute(string sqlStr, params SqlParameter[] parameters)
+        {
+            using SqlCommand cmd = new SqlCommand(sqlStr, sqlConn);
+            if (parameters != null && parameters.Length > 0)
+                cmd.Parameters.AddRange(parameters);
+            using SqlDataAdapter adapter = new SqlDataAdapter(cmd);
+            DataTable dt = new DataTable();
+            adapter.Fill(dt);
+            return dt;
+        }
+
         // Cho cau lenh Them, Xoa, Sua
         public void ExecuteNonQuery(string strSQL)
         {
@@ -32,6 +44,49 @@ namespace QuanLyCuaHangMayTinh
             {
                 sqlConn.Open();
                 sqlcmd.ExecuteNonQuery();
+            }
+            finally
+            {
+                if (sqlConn.State == ConnectionState.Open)
+                    sqlConn.Close();
+            }
+        }
+
+        // Cho cau lenh Them, Xoa, Sua co tham so
+        public void ExecuteNonQuery(string strSQL, params SqlParameter[] parameters)
+        {
+            using SqlCommand sqlcmd = new SqlCommand(strSQL, sqlConn);
+            if (parameters != null && parameters.Length > 0)
+                sqlcmd.Parameters.AddRange(parameters);
+            try
+            {
+                sqlConn.Open();
+                sqlcmd.ExecuteNonQuery();
+            }
+            finally
+            {
+                if (sqlConn.State == ConnectionState.Open)
+                    sqlConn.Close();
+            }
+        }
+
+        // Thuc thi nhieu lenh trong mot Transaction an toan
+        public void ExecuteTransaction(Action<SqlConnection, SqlTransaction> work)
+        {
+            try
+            {
+                sqlConn.Open();
+                using SqlTransaction tran = sqlConn.BeginTransaction();
+                try
+                {
+                    work(sqlConn, tran);
+                    tran.Commit();
+                }
+                catch
+                {
+                    tran.Rollback();
+                    throw;
+                }
             }
             finally
             {

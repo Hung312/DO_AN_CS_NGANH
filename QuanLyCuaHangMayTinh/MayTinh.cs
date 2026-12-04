@@ -1,4 +1,5 @@
 using System.Data;
+using Microsoft.Data.SqlClient;
 
 namespace QuanLyCuaHangMayTinh
 {
@@ -50,10 +51,26 @@ namespace QuanLyCuaHangMayTinh
 
         public void nhapSoLuong(string maMT, int soLuongNhap)
         {
-            string sql = string.Format(
-                "UPDATE May_Tinh SET SoLuong = SoLuong + {1} WHERE MaMT = '{0}'",
-                maMT, soLuongNhap);
-            db.ExecuteNonQuery(sql);
+            string sql = "UPDATE May_Tinh SET SoLuong = SoLuong + @sl WHERE MaMT = @maMT";
+            db.ExecuteNonQuery(sql,
+                new SqlParameter("@sl", soLuongNhap),
+                new SqlParameter("@maMT", maMT));
+        }
+
+        public void capNhatSoLuong(string maMT, int soLuongMoi)
+        {
+            string sql = "UPDATE May_Tinh SET SoLuong = @sl WHERE MaMT = @maMT";
+            db.ExecuteNonQuery(sql,
+                new SqlParameter("@sl", soLuongMoi),
+                new SqlParameter("@maMT", maMT));
+        }
+
+        public void giamSoLuong(string maMT, int soLuongGiam)
+        {
+            string sql = "UPDATE May_Tinh SET SoLuong = CASE WHEN SoLuong - @sl < 0 THEN 0 ELSE SoLuong - @sl END WHERE MaMT = @maMT";
+            db.ExecuteNonQuery(sql,
+                new SqlParameter("@sl", soLuongGiam),
+                new SqlParameter("@maMT", maMT));
         }
 
         public void deleteMayTinh(string maMT)

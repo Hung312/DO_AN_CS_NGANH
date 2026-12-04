@@ -10,6 +10,17 @@ namespace QuanLyCuaHangMayTinh
         public frmMayTinh()
         {
             InitializeComponent();
+            ApplyIcons();
+        }
+
+        private void ApplyIcons()
+        {
+            IconHelper.SetButtonIcon(btnTim, "icon_action_search.png");
+            IconHelper.SetButtonIcon(btnThem, "icon_action_add.png");
+            IconHelper.SetButtonIcon(btnXoa, "icon_action_delete.png");
+            IconHelper.SetButtonIcon(btnSua, "icon_action_edit.png");
+            IconHelper.SetButtonIcon(btnCapNhat, "icon_action_save.png");
+            IconHelper.SetButtonIcon(btnThoat, "icon_action_exit.png");
         }
 
         private void LoadComboBoxNCC()

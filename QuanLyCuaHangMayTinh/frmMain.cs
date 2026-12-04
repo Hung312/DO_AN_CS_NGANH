@@ -5,6 +5,34 @@ namespace QuanLyCuaHangMayTinh
         public frmMain()
         {
             InitializeComponent();
+            ApplyMenuIcons();
+        }
+
+        private void ApplyMenuIcons()
+        {
+            IconHelper.SetMenuIcon(mnuQuanTriDanhMuc, "icon_menu_catalog.png");
+            IconHelper.SetMenuIcon(mnuMayTinh, "icon_func_laptop.png");
+            IconHelper.SetMenuIcon(mnuNhapSanPham, "icon_func_import.png");
+            IconHelper.SetMenuIcon(mnuNhaCungCap, "icon_func_brand.png");
+            IconHelper.SetMenuIcon(mnuNhanVien, "icon_func_staff.png");
+
+            IconHelper.SetMenuIcon(mnuBanHang, "icon_menu_sales.png");
+            IconHelper.SetMenuIcon(mnuKhachHang, "icon_func_customer.png");
+            IconHelper.SetMenuIcon(mnuDatHang, "icon_func_order.png");
+            IconHelper.SetMenuIcon(mnuQuanLyDonHang, "icon_func_payment.png");
+
+            IconHelper.SetMenuIcon(mnuSauBanHang, "icon_menu_service.png");
+            IconHelper.SetMenuIcon(mnuBaoHanh, "icon_func_warranty.png");
+            IconHelper.SetMenuIcon(mnuSuaChua, "icon_func_repair.png");
+
+            IconHelper.SetMenuIcon(mnuBaoCao, "icon_menu_report.png");
+            IconHelper.SetMenuIcon(mnuThongKeQuyNam, "icon_func_statistics.png");
+
+            IconHelper.SetMenuIcon(mnuHeThong, "icon_menu_system.png");
+            IconHelper.SetMenuIcon(mnuQuanLyTaiKhoan, "icon_func_account.png");
+            IconHelper.SetMenuIcon(mnuDoiMatKhau, "icon_func_password.png");
+            IconHelper.SetMenuIcon(mnuDangXuat, "icon_func_logout.png");
+            IconHelper.SetMenuIcon(mnuThoat, "icon_func_exit.png");
         }
 
         private void frmMain_Shown(object sender, EventArgs e)

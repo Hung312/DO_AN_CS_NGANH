@@ -134,7 +134,7 @@ namespace QuanLyCuaHangMayTinh
             btnLoadGrid.Font = new Font("Segoe UI", 9.5F);
             btnLoadGrid.Location = new Point(455, 65);
             btnLoadGrid.Name = "btnLoadGrid";
-            btnLoadGrid.Size = new Size(115, 30);
+            btnLoadGrid.Size = new Size(135, 30);
             btnLoadGrid.TabIndex = 5;
             btnLoadGrid.Text = "Load to Grid";
             btnLoadGrid.Click += btnLoadGrid_Click;

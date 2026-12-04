@@ -10,6 +10,16 @@ namespace QuanLyCuaHangMayTinh
         public frmNhaCungCap()
         {
             InitializeComponent();
+            ApplyIcons();
+        }
+
+        private void ApplyIcons()
+        {
+            IconHelper.SetButtonIcon(btnLoadGrid, "icon_action_load.png");
+            IconHelper.SetButtonIcon(btnThem, "icon_action_add.png");
+            IconHelper.SetButtonIcon(btnLuu, "icon_action_save.png");
+            IconHelper.SetButtonIcon(btnXoa, "icon_action_delete.png");
+            IconHelper.SetButtonIcon(btnThoat, "icon_action_exit.png");
         }
 
         private void LoadGrid()

@@ -9,6 +9,8 @@ namespace QuanLyCuaHangMayTinh
         public frmDoiMatKhau()
         {
             InitializeComponent();
+            IconHelper.SetButtonIcon(btnCapNhat, "icon_action_save.png");
+            IconHelper.SetButtonIcon(btnThoat, "icon_action_exit.png");
         }
 
         private void frmDoiMatKhau_Load(object sender, EventArgs e)

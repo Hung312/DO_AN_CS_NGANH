@@ -57,6 +57,7 @@ namespace QuanLyCuaHangMayTinh
             this.cb_NhanVien.Font = new Font("Segoe UI", 10F);
             this.cb_NhanVien.Location = new Point(165, 73);
             this.cb_NhanVien.Size = new Size(255, 25);
+            this.cb_NhanVien.SelectedIndexChanged += new EventHandler(this.cb_NhanVien_SelectedIndexChanged);
 
             this.lblTenDangNhap.AutoSize = true;
             this.lblTenDangNhap.Font = new Font("Segoe UI", 10F);
@@ -84,7 +85,7 @@ namespace QuanLyCuaHangMayTinh
 
             this.btnLoadGrid.Font = new Font("Segoe UI", 9.5F);
             this.btnLoadGrid.Location = new Point(465, 65);
-            this.btnLoadGrid.Size = new Size(125, 30);
+            this.btnLoadGrid.Size = new Size(135, 30);
             this.btnLoadGrid.Text = "Load to Grid";
             this.btnLoadGrid.Click += new EventHandler(this.btnLoadGrid_Click);
 
