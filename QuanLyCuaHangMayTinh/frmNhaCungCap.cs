@@ -2,7 +2,7 @@ using System.Data;
 
 namespace QuanLyCuaHangMayTinh
 {
-    public partial class frmNhaCungCap : Form
+    public partial class frmNhaCungCap : FlatWindow
     {
         NhaCungCap ncc = new NhaCungCap();
         bool isAdding = false;

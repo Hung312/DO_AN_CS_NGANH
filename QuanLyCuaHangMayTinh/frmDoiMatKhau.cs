@@ -2,7 +2,7 @@ using System.Data;
 
 namespace QuanLyCuaHangMayTinh
 {
-    public partial class frmDoiMatKhau : Form
+    public partial class frmDoiMatKhau : FlatWindow
     {
         TaiKhoan tk = new TaiKhoan();
 

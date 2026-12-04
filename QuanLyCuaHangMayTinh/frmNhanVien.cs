@@ -2,7 +2,7 @@ using System.Data;
 
 namespace QuanLyCuaHangMayTinh
 {
-    public partial class frmNhanVien : Form
+    public partial class frmNhanVien : FlatWindow
     {
         NhanVien nv = new NhanVien();
         bool isAdding = false;

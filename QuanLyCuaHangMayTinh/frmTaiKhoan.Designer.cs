@@ -53,11 +53,12 @@ namespace QuanLyCuaHangMayTinh
             this.lblNhanVien.Location = new Point(35, 76);
             this.lblNhanVien.Text = "Nhân viên";
 
-            this.cb_NhanVien.DropDownStyle = ComboBoxStyle.DropDownList;
+            this.cb_NhanVien.DropDownStyle = ComboBoxStyle.DropDown;
             this.cb_NhanVien.Font = new Font("Segoe UI", 10F);
             this.cb_NhanVien.Location = new Point(165, 73);
             this.cb_NhanVien.Size = new Size(255, 25);
             this.cb_NhanVien.SelectedIndexChanged += new EventHandler(this.cb_NhanVien_SelectedIndexChanged);
+            this.cb_NhanVien.TextChanged += new EventHandler(this.cb_NhanVien_TextChanged);
 
             this.lblTenDangNhap.AutoSize = true;
             this.lblTenDangNhap.Font = new Font("Segoe UI", 10F);

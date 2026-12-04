@@ -4,7 +4,7 @@ using System.Drawing.Printing;
 
 namespace QuanLyCuaHangMayTinh
 {
-    public partial class frmBaoCao : Form
+    public partial class frmBaoCao : FlatWindow
     {
         BaoCao bc = new BaoCao();
         DataTable currentTable = new DataTable();

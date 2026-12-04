@@ -2,7 +2,7 @@ using System.Data;
 
 namespace QuanLyCuaHangMayTinh
 {
-    public partial class frmMayTinh : Form
+    public partial class frmMayTinh : FlatWindow
     {
         MayTinh ds = new MayTinh();
         NhaCungCap ncc = new NhaCungCap();

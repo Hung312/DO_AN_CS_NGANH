@@ -211,8 +211,8 @@ namespace QuanLyCuaHangMayTinh
             lblTitle.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
             lblTitle.Location = new Point(0, 27);
             lblTitle.Name = "lblTitle";
-            lblTitle.Padding = new Padding(0, 80, 0, 10);
-            lblTitle.Size = new Size(960, 160);
+            lblTitle.Padding = new Padding(0, 40, 0, 8);
+            lblTitle.Size = new Size(960, 110);
             lblTitle.TabIndex = 1;
             lblTitle.Text = "ỨNG DỤNG QUẢN LÝ CỬA HÀNG BÁN MÁY TÍNH";
             lblTitle.TextAlign = ContentAlignment.MiddleCenter;
@@ -223,7 +223,7 @@ namespace QuanLyCuaHangMayTinh
             lblSubTitle.Font = new Font("Segoe UI", 12F);
             lblSubTitle.Location = new Point(0, 187);
             lblSubTitle.Name = "lblSubTitle";
-            lblSubTitle.Size = new Size(960, 80);
+            lblSubTitle.Size = new Size(960, 60);
             lblSubTitle.TabIndex = 2;
             lblSubTitle.Text = "Đồ án Cơ sở ngành - SV: Nguyễn Trường Hưng (MSSV: 110124070)\r\nVui lòng đăng nhập để sử dụng hệ thống";
             lblSubTitle.TextAlign = ContentAlignment.MiddleCenter;
@@ -236,7 +236,7 @@ namespace QuanLyCuaHangMayTinh
             Controls.Add(lblSubTitle);
             Controls.Add(lblTitle);
             Controls.Add(menuStrip1);
-            IsMdiContainer = true;
+            IsMdiContainer = false;
             MainMenuStrip = menuStrip1;
             Name = "frmMain";
             StartPosition = FormStartPosition.CenterScreen;

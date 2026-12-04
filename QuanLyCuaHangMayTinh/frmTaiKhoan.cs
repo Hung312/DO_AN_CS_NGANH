@@ -2,17 +2,21 @@ using System.Data;
 
 namespace QuanLyCuaHangMayTinh
 {
-    public partial class frmTaiKhoan : Form
+    public partial class frmTaiKhoan : FlatWindow
     {
         TaiKhoan tk = new TaiKhoan();
         NhanVien nv = new NhanVien();
         bool isAdding = false;
         bool isLoadingCombo = false;
+        bool isProgrammaticUsernameUpdate = false;
+        bool userEditedUsername = false;
+        string pendingNewMaNV = "";
 
         public frmTaiKhoan()
         {
             InitializeComponent();
             ApplyIcons();
+            txtTenDangNhap.TextChanged += txtTenDangNhap_TextChanged;
         }
 
         private void ApplyIcons()
@@ -36,15 +40,38 @@ namespace QuanLyCuaHangMayTinh
             gridView.DataSource = tk.getDSTaiKhoan();
         }
 
+        private void txtTenDangNhap_TextChanged(object sender, EventArgs e)
+        {
+            if (isAdding && !isProgrammaticUsernameUpdate)
+                userEditedUsername = true;
+        }
+
         private void AutoFillTenDangNhap()
         {
-            if (!isAdding || isLoadingCombo || cb_NhanVien.SelectedItem is not DataRowView row)
+            if (!isAdding || isLoadingCombo || userEditedUsername)
                 return;
 
-            string maNV = row["MaNV"].ToString();
-            string tenNV = row["TenNV"].ToString();
-            string chucVu = row["ChucVu"].ToString();
-            txtTenDangNhap.Text = TaiKhoan.TaoTenDangNhap(tenNV, maNV, chucVu);
+            string typedName = cb_NhanVien.Text.Trim();
+            string generated = "";
+
+            if (cb_NhanVien.SelectedItem is DataRowView row &&
+                string.Equals(row["TenNV"]?.ToString()?.Trim(), typedName, StringComparison.OrdinalIgnoreCase))
+            {
+                string maNV = row["MaNV"].ToString();
+                string tenNV = row["TenNV"].ToString();
+                string chucVu = row["ChucVu"].ToString();
+                generated = TaiKhoan.TaoTenDangNhap(tenNV, maNV, chucVu);
+            }
+            else if (!string.IsNullOrWhiteSpace(typedName))
+            {
+                if (string.IsNullOrWhiteSpace(pendingNewMaNV))
+                    pendingNewMaNV = nv.taoMaMoi();
+                generated = TaiKhoan.TaoTenDangNhap(typedName, pendingNewMaNV, "Nhân viên bán hàng");
+            }
+
+            isProgrammaticUsernameUpdate = true;
+            txtTenDangNhap.Text = generated;
+            isProgrammaticUsernameUpdate = false;
         }
 
         private void frmTaiKhoan_Load(object sender, EventArgs e)
@@ -58,6 +85,11 @@ namespace QuanLyCuaHangMayTinh
             AutoFillTenDangNhap();
         }
 
+        private void cb_NhanVien_TextChanged(object sender, EventArgs e)
+        {
+            AutoFillTenDangNhap();
+        }
+
         private void btnLoadGrid_Click(object sender, EventArgs e)
         {
             LoadData();
@@ -66,21 +98,40 @@ namespace QuanLyCuaHangMayTinh
         private void btnThem_Click(object sender, EventArgs e)
         {
             isAdding = true;
+            userEditedUsername = false;
+            pendingNewMaNV = nv.taoMaMoi();
+
+            isLoadingCombo = true;
+            cb_NhanVien.SelectedIndex = -1;
+            cb_NhanVien.Text = "";
+            isLoadingCombo = false;
+
             txtTenDangNhap.ReadOnly = false;
+            txtTenDangNhap.BackColor = KUITheme.InputBackColor;
+            isProgrammaticUsernameUpdate = true;
+            txtTenDangNhap.Text = "";
+            isProgrammaticUsernameUpdate = false;
+
             txtMatKhau.Text = "";
             chkHoatDong.Checked = true;
-            AutoFillTenDangNhap();
-            txtMatKhau.Focus();
+            cb_NhanVien.Focus();
         }
 
         private void btnLuu_Click(object sender, EventArgs e)
         {
             try
             {
+                string typedName = cb_NhanVien.Text.Trim();
                 string user = txtTenDangNhap.Text.Trim();
                 string pass = txtMatKhau.Text;
-                string maNV = cb_NhanVien.SelectedValue.ToString();
                 bool hoatDong = chkHoatDong.Checked;
+
+                if (typedName == "")
+                {
+                    MessageBox.Show("Vui lòng chọn hoặc nhập tên nhân viên!");
+                    cb_NhanVien.Focus();
+                    return;
+                }
 
                 if (user == "" || pass == "")
                 {
@@ -88,22 +139,50 @@ namespace QuanLyCuaHangMayTinh
                     return;
                 }
 
-                if (cb_NhanVien.SelectedItem is DataRowView row)
+                string maNV = "";
+                string chucVu = "Nhân viên bán hàng";
+                bool isNewEmployee = false;
+
+                if (cb_NhanVien.SelectedItem is DataRowView selectedRow &&
+                    string.Equals(selectedRow["TenNV"]?.ToString()?.Trim(), typedName, StringComparison.OrdinalIgnoreCase))
                 {
-                    string chucVu = row["ChucVu"].ToString();
-                    bool laQuanLy = chucVu.Contains("Quản lý") || chucVu.Contains("Chủ cửa hàng");
-                    if (!laQuanLy && !user.EndsWith("@" + maNV, StringComparison.OrdinalIgnoreCase))
+                    maNV = selectedRow["MaNV"].ToString();
+                    chucVu = selectedRow["ChucVu"].ToString();
+                }
+                else if (cb_NhanVien.DataSource is DataTable dtNV)
+                {
+                    DataRow existing = dtNV.Rows.Cast<DataRow>().FirstOrDefault(r =>
+                        string.Equals(r["TenNV"]?.ToString()?.Trim(), typedName, StringComparison.OrdinalIgnoreCase));
+                    if (existing != null)
                     {
-                        MessageBox.Show(string.Format(
-                            "Tài khoản nhân viên bán hàng/kỹ thuật phải có định dạng <tên>@{0}!", maNV));
-                        return;
+                        maNV = existing["MaNV"].ToString();
+                        chucVu = existing["ChucVu"].ToString();
+                    }
+                    else
+                    {
+                        maNV = string.IsNullOrWhiteSpace(pendingNewMaNV) ? nv.taoMaMoi() : pendingNewMaNV;
+                        isNewEmployee = true;
                     }
                 }
 
+                bool laQuanLy = chucVu.Contains("Quản lý") || chucVu.Contains("Chủ cửa hàng");
+                if (!laQuanLy && !user.EndsWith("@" + maNV, StringComparison.OrdinalIgnoreCase))
+                {
+                    MessageBox.Show(string.Format(
+                        "Tài khoản nhân viên bán hàng/kỹ thuật phải có định dạng <tên>@{0}!", maNV));
+                    return;
+                }
+
                 if (isAdding || !txtTenDangNhap.ReadOnly)
+                {
+                    if (isNewEmployee)
+                        nv.addNhanVien(maNV, typedName, chucVu, "");
                     tk.addTaiKhoan(user, pass, hoatDong, maNV);
+                }
                 else
+                {
                     tk.updateTaiKhoan(user, pass, hoatDong, maNV);
+                }
 
                 isAdding = false;
                 LoadData();
@@ -145,7 +224,10 @@ namespace QuanLyCuaHangMayTinh
             {
                 isAdding = false;
                 txtTenDangNhap.ReadOnly = true;
+                txtTenDangNhap.BackColor = KUITheme.ForeColor;
+                isProgrammaticUsernameUpdate = true;
                 txtTenDangNhap.Text = gridView.Rows[e.RowIndex].Cells["TenDangNhap"].Value.ToString();
+                isProgrammaticUsernameUpdate = false;
                 txtMatKhau.Text = gridView.Rows[e.RowIndex].Cells["MatKhau"].Value.ToString();
                 chkHoatDong.Checked = Convert.ToBoolean(gridView.Rows[e.RowIndex].Cells["TrangThai"].Value);
                 cb_NhanVien.SelectedValue = gridView.Rows[e.RowIndex].Cells["MaNV"].Value.ToString();

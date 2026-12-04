@@ -2,7 +2,7 @@ using System.Data;
 
 namespace QuanLyCuaHangMayTinh
 {
-    public partial class frmBaoHanh : Form
+    public partial class frmBaoHanh : FlatWindow
     {
         BaoHanh bh = new BaoHanh();
         MayTinh mt = new MayTinh();

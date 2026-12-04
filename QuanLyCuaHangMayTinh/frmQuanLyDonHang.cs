@@ -1,6 +1,6 @@
 namespace QuanLyCuaHangMayTinh
 {
-    public partial class frmQuanLyDonHang : Form
+    public partial class frmQuanLyDonHang : FlatWindow
     {
         GiaoDich gd = new GiaoDich();
         string maGDChon = "";

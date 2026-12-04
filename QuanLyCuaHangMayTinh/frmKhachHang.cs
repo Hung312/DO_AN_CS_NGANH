@@ -2,7 +2,7 @@ using System.Data;
 
 namespace QuanLyCuaHangMayTinh
 {
-    public partial class frmKhachHang : Form
+    public partial class frmKhachHang : FlatWindow
     {
         KhachHang kh = new KhachHang();
         bool isAdding = false;
