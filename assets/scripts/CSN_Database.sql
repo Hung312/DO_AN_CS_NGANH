@@ -1,6 +1,5 @@
 ﻿-- ============================================================================
--- Unified Database Creation, Migration, Constraints, Views & Seed Script
--- Project: Quan Ly Cua Hang Ban May Tinh (CSN)
+-- Project: Quản lý cửa hàng bán máy tính (CSN)
 -- ============================================================================
 
 IF DB_ID('CSN') IS NULL
@@ -18,7 +17,7 @@ SET QUOTED_IDENTIFIER ON;
 GO
 
 -- ============================================================================
--- 1. Address Entities: Tinh_ThanhPho & Phuong_Huyen
+-- 1. Tinh_ThanhPho & Phuong_Huyen
 -- ============================================================================
 IF OBJECT_ID('dbo.Tinh_ThanhPho', 'U') IS NULL
 BEGIN
@@ -43,7 +42,7 @@ BEGIN
 END
 GO
 
--- Seed Tinh_ThanhPho (Idempotent)
+-- Tinh_ThanhPho
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Tinh_ThanhPho])
 BEGIN
     INSERT INTO [dbo].[Tinh_ThanhPho] ([MaTinh], [TenTinh]) VALUES
@@ -59,7 +58,7 @@ BEGIN
 END
 GO
 
--- Seed Phuong_Huyen (Idempotent)
+-- Phuong_Huyen
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Phuong_Huyen])
 BEGIN
     INSERT INTO [dbo].[Phuong_Huyen] ([MaPhuongHuyen], [TenPhuongHuyen], [MaTinh]) VALUES
@@ -99,7 +98,7 @@ END
 GO
 
 -- ============================================================================
--- 2. Core Entities
+-- 2. Thực thể cốt lõi
 -- ============================================================================
 IF OBJECT_ID('dbo.Nha_Cung_Cap', 'U') IS NULL
 BEGIN
@@ -267,7 +266,7 @@ END
 GO
 
 -- ============================================================================
--- 3. Data Integrity Check Constraints
+-- 3. khóa ngoại
 -- ============================================================================
 IF NOT EXISTS (SELECT 1 FROM sys.check_constraints WHERE name = 'CK_May_Tinh_DonGia')
     ALTER TABLE [dbo].[May_Tinh] ADD CONSTRAINT [CK_May_Tinh_DonGia] CHECK ([DonGia] > 0);
@@ -290,7 +289,7 @@ IF NOT EXISTS (SELECT 1 FROM sys.check_constraints WHERE name = 'CK_Sua_Chua_Chi
 GO
 
 -- ============================================================================
--- 4. Reporting Views
+-- 4. form Báo cáo
 -- ============================================================================
 CREATE OR ALTER VIEW [dbo].[vw_BaoCaoTheoQuy]
 AS
@@ -320,7 +319,7 @@ GROUP BY YEAR(gd.NgayTao);
 GO
 
 -- ============================================================================
--- 5. Sample Seed Data (Idempotent) & Account Format Migration
+-- 5. Cung cấp dữ liệu mẫu và dữ liệu tài khoản truy cập
 -- ============================================================================
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Nha_Cung_Cap])
 BEGIN
@@ -365,7 +364,7 @@ BEGIN
 END
 GO
 
--- Migrate legacy staff usernames to <name>@<MaNV> format if present, keeping 'admin' unchanged
+
 IF EXISTS (SELECT 1 FROM [dbo].[Tai_Khoan] WHERE [TenDangNhap] = 'banhang' AND [MaNV] = 'NV02')
    AND NOT EXISTS (SELECT 1 FROM [dbo].[Tai_Khoan] WHERE [TenDangNhap] = 'bao@NV02')
 BEGIN
@@ -380,7 +379,7 @@ BEGIN
 END
 GO
 
--- Seed Tai_Khoan (admin unchanged; sales & engineers follow <name>@<MaNV>)
+
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Tai_Khoan] WHERE [MaNV] = 'NV01')
     INSERT INTO [dbo].[Tai_Khoan] ([TenDangNhap], [MatKhau], [TrangThai], [MaNV]) VALUES ('admin', N'123', 1, 'NV01');
 
