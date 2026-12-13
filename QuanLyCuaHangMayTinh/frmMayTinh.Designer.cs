@@ -253,7 +253,6 @@ namespace QuanLyCuaHangMayTinh
             gridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             gridView.Location = new Point(40, 250);
             gridView.Name = "gridView";
-            gridView.ReadOnly = true;
             gridView.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             gridView.Size = new Size(797, 235);
             gridView.TabIndex = 0;
