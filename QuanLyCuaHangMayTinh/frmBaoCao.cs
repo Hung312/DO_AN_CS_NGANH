@@ -1,4 +1,5 @@
 using System.Data;
+using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Printing;
 
@@ -8,8 +9,9 @@ namespace QuanLyCuaHangMayTinh
     {
         BaoCao bc = new BaoCao();
         DataTable currentTable = new DataTable();
-        string currentReportTitle = "BÁO CÁO THỐNG KÊ DOANH THU";
-        string currentFilterText = "";
+        bool isQuarterlyReport = true;
+        string currentPhamViText = "";
+        string currentFilePrefix = "BaoCaoTheoQuy";
         double currentTongDoanhThu = 0;
         int printRowIndex = 0;
 
@@ -24,6 +26,7 @@ namespace QuanLyCuaHangMayTinh
             IconHelper.SetButtonIcon(btnBaoCaoQuy, "icon_func_statistics.png");
             IconHelper.SetButtonIcon(btnBaoCaoNam, "icon_func_statistics.png");
             IconHelper.SetButtonIcon(btnInBaoCao, "icon_action_print.png");
+            IconHelper.SetButtonIcon(btnXuatPdf, "icon_action_save.png");
             IconHelper.SetButtonIcon(btnThoat, "icon_action_exit.png");
         }
 
@@ -52,8 +55,11 @@ namespace QuanLyCuaHangMayTinh
             {
                 int? nam = chkTatCaNam.Checked ? null : int.Parse(txtNam.Text.Trim());
                 currentTable = bc.getBaoCaoTheoQuy(nam);
-                currentReportTitle = "BÁO CÁO THỐNG KÊ DOANH THU THEO QUÝ";
-                currentFilterText = nam.HasValue ? ("Năm thống kê: " + nam.Value) : "Phạm vi: Tất cả các năm";
+                isQuarterlyReport = true;
+                currentFilePrefix = nam.HasValue ? ("BaoCaoTheoQuy_" + nam.Value) : "BaoCaoTheoQuy";
+                currentPhamViText = nam.HasValue
+                    ? ("Theo quý – Năm " + nam.Value)
+                    : "Theo quý – Tất cả các năm";
                 gridView.DataSource = currentTable;
                 TinhTong(currentTable);
             }
@@ -68,8 +74,9 @@ namespace QuanLyCuaHangMayTinh
             try
             {
                 currentTable = bc.getBaoCaoTheoNam();
-                currentReportTitle = "BÁO CÁO THỐNG KÊ DOANH THU THEO NĂM";
-                currentFilterText = "Phạm vi: Tổng hợp theo từng năm";
+                isQuarterlyReport = false;
+                currentFilePrefix = "BaoCaoTheoNam";
+                currentPhamViText = "Theo năm – Tổng hợp các năm";
                 gridView.DataSource = currentTable;
                 TinhTong(currentTable);
             }
@@ -77,6 +84,13 @@ namespace QuanLyCuaHangMayTinh
             {
                 MessageBox.Show("Lỗi: " + ex.Message);
             }
+        }
+
+        private static string GetNguoiTao()
+        {
+            string chucVu = string.IsNullOrWhiteSpace(UserSession.ChucVu) ? "Quản lý" : UserSession.ChucVu.Trim();
+            string hoTen = string.IsNullOrWhiteSpace(UserSession.TenNV) ? "Người dùng hệ thống" : UserSession.TenNV.Trim();
+            return chucVu + " " + hoTen;
         }
 
         private void btnInBaoCao_Click(object sender, EventArgs e)
@@ -87,18 +101,82 @@ namespace QuanLyCuaHangMayTinh
                 return;
             }
 
-            printRowIndex = 0;
-            using PrintDocument pd = new PrintDocument();
-            pd.DocumentName = currentReportTitle;
-            pd.PrintPage += Pd_PrintPage;
+            try
+            {
+                Cursor = Cursors.WaitCursor;
+                string tempDocx = Path.Combine(
+                    Path.GetTempPath(),
+                    currentFilePrefix + "_" + DateTime.Now.ToString("yyyyMMdd_HHmmss") + ".docx");
 
-            using PrintPreviewDialog preview = new PrintPreviewDialog();
-            preview.Document = pd;
-            preview.WindowState = FormWindowState.Maximized;
-            preview.ShowDialog();
+                WordReportHelper.FillTemplateToWord(
+                    tempDocx,
+                    isQuarterlyReport,
+                    currentPhamViText,
+                    currentTable,
+                    GetNguoiTao());
+
+                Process.Start(new ProcessStartInfo(tempDocx) { UseShellExecute = true });
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi mở mẫu Word báo cáo: " + ex.Message);
+            }
+            finally
+            {
+                Cursor = Cursors.Default;
+            }
         }
 
-        private void Pd_PrintPage(object sender, PrintPageEventArgs e)
+        private void btnXuatPdf_Click(object sender, EventArgs e)
+        {
+            if (currentTable == null || currentTable.Rows.Count == 0)
+            {
+                MessageBox.Show("Không có dữ liệu báo cáo để tải PDF!");
+                return;
+            }
+
+            using SaveFileDialog sfd = new SaveFileDialog
+            {
+                Filter = "PDF Document (*.pdf)|*.pdf",
+                FileName = currentFilePrefix + "_" + DateTime.Now.ToString("yyyyMMdd") + ".pdf",
+                Title = "Tải báo cáo PDF"
+            };
+
+            if (sfd.ShowDialog() != DialogResult.OK) return;
+
+            try
+            {
+                Cursor = Cursors.WaitCursor;
+                printRowIndex = 0;
+                using PrintDocument fallbackPd = new PrintDocument();
+                fallbackPd.DocumentName = "Báo cáo thống kê";
+                fallbackPd.PrintPage += FallbackPd_PrintPage;
+
+                WordReportHelper.ExportToPdf(
+                    sfd.FileName,
+                    isQuarterlyReport,
+                    currentPhamViText,
+                    currentTable,
+                    GetNguoiTao(),
+                    fallbackPd);
+
+                if (MessageBox.Show("Tải file PDF thành công!\nBạn có muốn mở file PDF ngay không?",
+                    "Thành công", MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes)
+                {
+                    Process.Start(new ProcessStartInfo(sfd.FileName) { UseShellExecute = true });
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi xuất PDF: " + ex.Message);
+            }
+            finally
+            {
+                Cursor = Cursors.Default;
+            }
+        }
+
+        private void FallbackPd_PrintPage(object sender, PrintPageEventArgs e)
         {
             Graphics g = e.Graphics;
             int left = e.MarginBounds.Left;
@@ -106,74 +184,59 @@ namespace QuanLyCuaHangMayTinh
             int width = e.MarginBounds.Width;
             int y = e.MarginBounds.Top;
 
-            using Font fHeader = new Font("Segoe UI", 11F, FontStyle.Bold);
-            using Font fTitle = new Font("Segoe UI", 16F, FontStyle.Bold);
-            using Font fSub = new Font("Segoe UI", 10F, FontStyle.Italic);
-            using Font fCol = new Font("Segoe UI", 10F, FontStyle.Bold);
-            using Font fCell = new Font("Segoe UI", 10F);
+            using Font fHeader = new Font("Times New Roman", 12F, FontStyle.Bold);
+            using Font fTitle = new Font("Times New Roman", 16F, FontStyle.Bold);
+            using Font fSub = new Font("Times New Roman", 11F, FontStyle.Italic);
+            using Font fCol = new Font("Times New Roman", 11F, FontStyle.Bold);
+            using Font fCell = new Font("Times New Roman", 11F);
             using Brush bDark = new SolidBrush(Color.Black);
-            using Brush bGray = new SolidBrush(Color.FromArgb(240, 244, 248));
-            using Pen pen = new Pen(Color.Gray, 1F);
+            using Pen pen = new Pen(Color.Black, 0.8F);
 
             if (printRowIndex == 0)
             {
                 g.DrawString("CỬA HÀNG BÁN MÁY TÍNH", fHeader, bDark, left, y);
-                y += 26;
-
-                SizeF titleSize = g.MeasureString(currentReportTitle, fTitle);
-                g.DrawString(currentReportTitle, fTitle, bDark, left + (width - titleSize.Width) / 2f, y);
+                y += 30;
+                string title = "BÁO CÁO THỐNG KÊ";
+                SizeF titleSize = g.MeasureString(title, fTitle);
+                g.DrawString(title, fTitle, bDark, left + (width - titleSize.Width) / 2f, y);
                 y += 34;
-
-                g.DrawString(currentFilterText, fSub, bDark, left, y);
-                string ngayIn = "Ngày in: " + DateTime.Now.ToString("dd/MM/yyyy HH:mm");
-                SizeF dateSize = g.MeasureString(ngayIn, fSub);
-                g.DrawString(ngayIn, fSub, bDark, right - dateSize.Width, y);
+                SizeF pvSize = g.MeasureString(currentPhamViText, fSub);
+                g.DrawString(currentPhamViText, fSub, bDark, left + (width - pvSize.Width) / 2f, y);
                 y += 28;
+                g.DrawString("Ngày in: " + DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), fCell, bDark, left, y);
+                y += 22;
+                g.DrawString("Người tạo: " + GetNguoiTao(), fCell, bDark, left, y);
+                y += 30;
             }
 
             int colCount = currentTable.Columns.Count;
             int colWidth = width / colCount;
             int rowHeight = 28;
 
-            // Table header
-            g.FillRectangle(bGray, left, y, width, rowHeight);
-            g.DrawRectangle(pen, left, y, width, rowHeight);
             for (int c = 0; c < colCount; c++)
             {
                 int x = left + c * colWidth;
                 g.DrawRectangle(pen, x, y, colWidth, rowHeight);
-                string header = GetFriendlyHeader(currentTable.Columns[c].ColumnName);
-                RectangleF rect = new RectangleF(x + 4, y + 4, colWidth - 8, rowHeight - 8);
-                g.DrawString(header, fCol, bDark, rect);
+                g.DrawString(currentTable.Columns[c].ColumnName, fCol, bDark, new RectangleF(x + 4, y + 4, colWidth - 8, rowHeight - 8));
             }
             y += rowHeight;
 
-            // Table rows
             while (printRowIndex < currentTable.Rows.Count)
             {
-                if (y + rowHeight > e.MarginBounds.Bottom - 70)
+                if (y + rowHeight > e.MarginBounds.Bottom - 60)
                 {
                     e.HasMorePages = true;
                     return;
                 }
-
                 DataRow row = currentTable.Rows[printRowIndex];
                 for (int c = 0; c < colCount; c++)
                 {
                     int x = left + c * colWidth;
                     g.DrawRectangle(pen, x, y, colWidth, rowHeight);
                     string colName = currentTable.Columns[c].ColumnName;
-                    string val = FormatCellValue(colName, row[c]);
-                    RectangleF rect = new RectangleF(x + 4, y + 5, colWidth - 8, rowHeight - 8);
-                    StringFormat sf = new StringFormat
-                    {
-                        Alignment = (colName == "TongDoanhThu" || colName == "TongSoLuongBan" || colName == "SoGiaoDich")
-                            ? StringAlignment.Far
-                            : StringAlignment.Near
-                    };
-                    g.DrawString(val, fCell, bDark, rect, sf);
+                    string val = colName == "TongDoanhThu" ? Convert.ToDouble(row[c]).ToString("N0") : row[c].ToString();
+                    g.DrawString(val, fCell, bDark, new RectangleF(x + 4, y + 5, colWidth - 8, rowHeight - 8));
                 }
-
                 y += rowHeight;
                 printRowIndex++;
             }
@@ -182,34 +245,7 @@ namespace QuanLyCuaHangMayTinh
             string tongStr = "Tổng doanh thu: " + currentTongDoanhThu.ToString("N0") + " VNĐ";
             SizeF tongSize = g.MeasureString(tongStr, fCol);
             g.DrawString(tongStr, fCol, bDark, right - tongSize.Width, y);
-            y += 30;
-
-            string nguoiLap = "Người lập báo cáo: " + (string.IsNullOrEmpty(UserSession.TenNV) ? "Quản lý" : UserSession.TenNV);
-            SizeF nlSize = g.MeasureString(nguoiLap, fCell);
-            g.DrawString(nguoiLap, fCell, bDark, right - nlSize.Width, y);
-
             e.HasMorePages = false;
-        }
-
-        private static string GetFriendlyHeader(string colName)
-        {
-            return colName switch
-            {
-                "Nam" => "Năm",
-                "Quy" => "Quý",
-                "SoGiaoDich" => "Số giao dịch",
-                "TongSoLuongBan" => "Tổng SL bán",
-                "TongDoanhThu" => "Tổng doanh thu (VNĐ)",
-                _ => colName
-            };
-        }
-
-        private static string FormatCellValue(string colName, object val)
-        {
-            if (val == null || val == DBNull.Value) return "";
-            if (colName == "TongDoanhThu")
-                return Convert.ToDouble(val).ToString("N0");
-            return val.ToString();
         }
 
         private void btnThoat_Click(object sender, EventArgs e)
