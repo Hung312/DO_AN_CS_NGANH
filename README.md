@@ -10,6 +10,18 @@
 - **Giảng viên hướng dẫn:** TS. Nguyễn Trần Diễm Hạnh
 - **Repository:** [Hung312/DO_AN_CS_NGANH](https://github.com/Hung312/DO_AN_CS_NGANH)
 
+**Đồ án được làm trong 7 tuần theo tiến độ sau:**
+
+| Tuần | Thời gian (2026) | Giai đoạn | Công việc chính | Kết quả |
+| :---: | :---: | :--- | :--- | :--- |
+| 1 | 12/10 – 18/10 | Phân tích yêu cầu | Đọc mô tả đề tài, tìm hiểu quy trình bán hàng & kế toán, đề xuất thêm 2 chức năng (nhân viên, nhập sản phẩm). | Đặc tả yêu cầu, sơ đồ FHD và Use Case. |
+| 2 | 19/10 – 25/10 | Thiết kế CSDL | Vẽ ERD, chuẩn hóa các bảng trên SQL Server và tạo dữ liệu mẫu. | File `CSN_Database.sql` với các bảng và View. |
+| 3 | 26/10 – 01/11 | Giao diện & Module cơ sở | Dựng giao diện nền, viết tầng DAL/UI và code thêm/sửa/xóa cho máy tính, nhà cung cấp, khách hàng. | Hạ tầng DAL/UI, module danh mục và khách hàng. |
+| 4 | 02/11 – 08/11 | Module bán hàng | Code luồng đặt hàng, giỏ hàng, thanh toán, giao hàng và CSKH. | `GiaoDich.cs`, `frmDatHang`, `frmQuanLyDonHang`. |
+| 5 | 09/11 – 15/11 | Bảo hành & Sửa chữa | Code quản lý bảo hành và lập phiếu sửa chữa. | `BaoHanh.cs`, `SuaChua.cs` và các form tương ứng. |
+| 6 | 16/11 – 22/11 | Báo cáo & Phân quyền | Viết truy vấn thống kê Quý/Năm, in báo cáo và hoàn thiện quản lý tài khoản, phân quyền. | `BaoCao.cs`, `frmBaoCao` và nhóm Tài khoản. |
+| 7 | 23/11 – 30/11 | Kiểm thử & Báo cáo | Test hộp đen với dữ liệu mẫu, sửa lỗi tính toán/hiển thị và viết xong báo cáo. | Ứng dụng hoàn chỉnh và quyển báo cáo đồ án. |
+
 ## Cấu trúc thư mục
 
 ```text
@@ -64,17 +76,7 @@ Dự án gồm 30 file `.cs` chính (tổng 44 file nếu tính cả các file `
 
 
 
-Đồ án được làm trong 7 tuần theo tiến độ sau:
 
-| Tuần | Thời gian (2026) | Giai đoạn | Công việc chính | Kết quả |
-| :---: | :---: | :--- | :--- | :--- |
-| 1 | 12/10 – 18/10 | Phân tích yêu cầu | Đọc mô tả đề tài, tìm hiểu quy trình bán hàng & kế toán, đề xuất thêm 2 chức năng (nhân viên, nhập sản phẩm). | Đặc tả yêu cầu, sơ đồ FHD và Use Case. |
-| 2 | 19/10 – 25/10 | Thiết kế CSDL | Vẽ ERD, chuẩn hóa các bảng trên SQL Server và tạo dữ liệu mẫu. | File `CSN_Database.sql` với các bảng và View. |
-| 3 | 26/10 – 01/11 | Giao diện & Module cơ sở | Dựng giao diện nền, viết tầng DAL/UI và code thêm/sửa/xóa cho máy tính, nhà cung cấp, khách hàng. | Hạ tầng DAL/UI, module danh mục và khách hàng. |
-| 4 | 02/11 – 08/11 | Module bán hàng | Code luồng đặt hàng, giỏ hàng, thanh toán, giao hàng và CSKH. | `GiaoDich.cs`, `frmDatHang`, `frmQuanLyDonHang`. |
-| 5 | 09/11 – 15/11 | Bảo hành & Sửa chữa | Code quản lý bảo hành và lập phiếu sửa chữa. | `BaoHanh.cs`, `SuaChua.cs` và các form tương ứng. |
-| 6 | 16/11 – 22/11 | Báo cáo & Phân quyền | Viết truy vấn thống kê Quý/Năm, in báo cáo và hoàn thiện quản lý tài khoản, phân quyền. | `BaoCao.cs`, `frmBaoCao` và nhóm Tài khoản. |
-| 7 | 23/11 – 30/11 | Kiểm thử & Báo cáo | Test hộp đen với dữ liệu mẫu, sửa lỗi tính toán/hiển thị và viết xong báo cáo. | Ứng dụng hoàn chỉnh và quyển báo cáo đồ án. |
 
 ## Công nghệ sử dụng
 
