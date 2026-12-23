@@ -112,7 +112,7 @@ Dự án gồm 30 file `.cs` chính (tổng 44 file nếu tính cả các file `
 ---
 1. Sử dụng Git clone repo về máy:
 ```
-git clone [https://github.com/Hung312/DO_AN_CS_NGANH.git](https://github.com/Hung312/DO_AN_CS_NGANH.git)
+git clone https://github.com/Hung312/DO_AN_CS_NGANH.git 
 cd DO_AN_CS_NGANH
 ```
 2. Tạo cơ sở dữ liệu
