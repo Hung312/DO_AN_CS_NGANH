@@ -26,15 +26,24 @@
 
 ```text
 QuanLyCuaHangMayTinh/
+├── QuanLyCuaHangMayTinh.sln
+├── README.md
 ├── assets/
-│   └── scripts/
-│       └── CSN_Database.sql
+│   ├── images/
+│   │   └── (28 file icon PNG: icon_action_*, icon_func_*, icon_menu_*)
+│   ├── presentation/
+│   │   └── NguyenTruongHung_ThuyetTrinh_2026.pptx
+│   ├── scripts/
+│   │   └── CSN_Database.sql
+│   └── templates/
+│       └── BaoCaoThongKe_Template.docx
 └── QuanLyCuaHangMayTinh/
     ├── QuanLyCuaHangMayTinh.csproj
     ├── Program.cs
     ├── ThaotacCSDL.cs
     ├── UserSession.cs
     ├── IconHelper.cs
+    ├── WordReportHelper.cs
     ├── UI/
     │   ├── KUITheme.cs
     │   ├── FlatWindow.cs
@@ -42,7 +51,7 @@ QuanLyCuaHangMayTinh/
     ├── [Các lớp nghiệp vụ]
     │   ├── MayTinh.cs  ├── NhaCungCap.cs ├── NhanVien.cs ├── KhachHang.cs
     │   └── GiaoDich.cs └── BaoHanh.cs    └── SuaChua.cs  └── BaoCao.cs   └── TaiKhoan.cs
-    └── [Các WinForms (.cs + .Designer.cs)]
+    └── [Các WinForms (.cs + .Designer.cs + .resx)]
         ├── frmDangNhap  ├── frmMain        ├── frmTaiKhoan     ├── frmDoiMatKhau
         ├── frmMayTinh   ├── frmNhapSanPham ├── frmNhaCungCap   └── frmNhanVien
         ├── frmKhachHang ├── frmDatHang     ├── frmQuanLyDonHang
