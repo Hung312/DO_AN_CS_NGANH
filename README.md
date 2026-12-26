@@ -101,7 +101,7 @@ Dự án gồm 30 file `.cs` chính (tổng 44 file nếu tính cả các file `
 ### Danh sách tài khoản trong cơ sở dữ liệu
 | Tên đăng nhập | Mật khẩu | Mã NV | Họ tên | Chức vụ | Quyền hạn |
 | :---: | :---: | :--- | :--- | :--- |:--- |
-| `admin` | 1 | `NV01` | Nguyễn Trường Hưng | Quản lý | Toàn quyền |
+| `admin` | 123 | `NV01` | Nguyễn Trường Hưng | Quản lý | Toàn quyền |
 | `bao@NV02` | 123 | `NV02` | Trần Quốc Bảo | Nhân viên bán hàng | Máy tính, nhập sản phẩm, khách hàng, đặt hàng, đơn hàng, bảo hành, đổi mật khẩu |
 | `tuan@NV03` | 123 | `NV03` | Lê Minh Tuấn | Nhân viên kỹ thuật | Bảo hành, sửa chữa, đổi mật khẩu |
 
