@@ -35,6 +35,8 @@ QuanLyCuaHangMayTinh/
 │   │   └── NguyenTruongHung_ThuyetTrinh_2026.pptx
 │   ├── scripts/
 │   │   └── CSN_Database.sql
+│   ├── poster/
+│   │   └── CSN_Poster.png
 │   └── templates/
 │       └── BaoCaoThongKe_Template.docx
 └── QuanLyCuaHangMayTinh/
