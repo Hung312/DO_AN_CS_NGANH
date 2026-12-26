@@ -1,4 +1,4 @@
-# Đồ án Cơ sở Ngành
+# Ứng dụng quản lý cửa hàng bán máy tính
 
 Ứng dụng Windows Forms viết bằng C# (.NET 10) kết nối SQL Server, dùng để quản lý hoạt động bán hàng tại cửa hàng máy tính: quản lý kho máy tính, khách hàng, đơn hàng, bảo hành, sửa chữa và thống kê doanh thu theo Quý/Năm.
 
